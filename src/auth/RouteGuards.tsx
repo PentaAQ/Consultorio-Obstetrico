@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from 'react-router'
 import { HeartMark } from '../components/icons'
 import { useAuth } from './auth-context'
 
-function SessionLoading() {
+export function SessionLoading() {
   return (
     <div className="grid min-h-dvh place-items-center bg-canvas" role="status" aria-live="polite">
       <div className="flex flex-col items-center gap-3 text-on-surface-muted">
@@ -30,6 +30,6 @@ export function RedirectIfAuthenticated() {
   const { session, loading } = useAuth()
 
   if (loading) return <SessionLoading />
-  if (session) return <Navigate to="/admin" replace />
+  if (session) return <Navigate to="/agenda" replace />
   return <Outlet />
 }

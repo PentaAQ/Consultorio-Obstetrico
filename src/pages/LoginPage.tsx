@@ -23,7 +23,7 @@ function loginErrorMessage(error: AuthError): string {
 export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
-  const redirectTo = (location.state as { from?: string } | null)?.from ?? '/admin'
+  const redirectTo = (location.state as { from?: string } | null)?.from ?? '/agenda'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

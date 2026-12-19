@@ -8,12 +8,18 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "create-admin": "node --env-file=.env scripts/create-admin.mjs"
+    "create-admin": "node --env-file=.env scripts/create-admin.mjs",
+    "test": "vitest run",
+    "seed": "node --env-file=.env scripts/seed.mjs",
+    "db:types": "supabase gen types typescript --remote --schema public > src/lib/database.types.ts",
+    "db:push": "supabase db push --remote"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@headlessui/react": "^2.2.10",
     "@supabase/supabase-js": "^2.120.1",
+    "@tanstack/react-query": "^5.108.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"
@@ -27,7 +33,8 @@
     "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.1.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.30.1",
   "engines": {
